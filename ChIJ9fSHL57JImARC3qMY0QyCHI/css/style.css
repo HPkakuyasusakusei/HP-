@@ -1,0 +1,138 @@
+/* 九十九里 麺ドラゴン 試作サイト
+   テーマ: 「潮のうろこ」— 青海波(波の文様)を、海と龍のうろこの両方に見立てる。
+   配色: 深い海 / 雲丹の橙 / 海苔の黒緑 / クリームスープの生成り */
+:root{
+  --sea:#0f3a44;
+  --sea2:#13414b;
+  --deep:#0c2e36;
+  --mist:#5f8389;
+  --slate:#3e5a5f;
+  --uni:#d9822e;
+  --uni-d:#b8641d;
+  --amber:#d27a2a;
+  --nori:#1c2a1b;
+  --nori2:#2b3a27;
+  --cream:#efe2c7;
+  --cream2:#e9d9b6;
+  --sand:#cbb791;
+  --gold:#c6a979;
+  --taupe:#a89470;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--nori);font:400 16px/1.95 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;letter-spacing:.03em}
+img{max-width:100%;display:block}
+a{color:var(--uni-d)}
+h1,h2,h3{font-family:"Dela Gothic One","Zen Kaku Gothic New",sans-serif;font-weight:400;line-height:1.35;margin:0}
+
+/* 青海波(うろこ)の地紋 */
+.wave-bg{background-color:var(--sea);background-image:
+  radial-gradient(circle at 50% 100%,transparent 9px,rgba(239,226,199,.16) 10px,rgba(239,226,199,.16) 12px,transparent 13px,transparent 18px,rgba(239,226,199,.12) 19px,rgba(239,226,199,.12) 21px,transparent 22px),
+  radial-gradient(circle at 50% 100%,transparent 9px,rgba(239,226,199,.16) 10px,rgba(239,226,199,.16) 12px,transparent 13px,transparent 18px,rgba(239,226,199,.12) 19px,rgba(239,226,199,.12) 21px,transparent 22px);
+  background-size:48px 24px;background-position:0 0,24px 12px}
+
+/* header */
+.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 24px;background:var(--deep);color:var(--cream)}
+.logo{color:var(--cream);text-decoration:none;display:flex;flex-direction:column;line-height:1.2}
+.logo small{font-size:11px;letter-spacing:.3em;color:var(--gold)}
+.logo b{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:22px;letter-spacing:.08em}
+.top nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px}
+.top nav a{color:var(--cream);text-decoration:none;font-size:14px;padding:4px 0;border-bottom:2px solid transparent}
+.top nav a:hover{border-bottom-color:var(--uni)}
+
+/* hero */
+.hero{position:relative;display:grid;grid-template-columns:1.05fr 1fr;min-height:82vh;color:var(--cream)}
+.hero-copy{padding:72px 6vw 64px;display:flex;flex-direction:column;justify-content:center}
+.hero .kicker{font-size:13px;letter-spacing:.32em;color:var(--gold);margin:0 0 18px}
+.hero h1{font-size:clamp(40px,6.4vw,82px);letter-spacing:.06em}
+.hero h1 span{display:block;font-size:.42em;letter-spacing:.42em;color:var(--sand);margin-bottom:10px}
+.hero .concept{margin:28px 0 0;font-size:clamp(18px,2.1vw,24px);font-weight:700;color:#fff;border-left:5px solid var(--uni);padding-left:16px}
+.hero .lead{margin:18px 0 0;max-width:30em;color:var(--cream2)}
+.hero-photo{position:relative;overflow:hidden}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--sea) 0,rgba(15,58,68,0) 28%)}
+.hero-photo figcaption{position:absolute;right:12px;bottom:10px;z-index:2;font-size:11px;color:var(--cream);background:rgba(12,46,54,.7);padding:2px 8px}
+
+/* sections */
+.sec{padding:96px 6vw}
+.in{max-width:1080px;margin:0 auto}
+.label{display:inline-block;font-size:12px;letter-spacing:.36em;color:var(--uni-d);border-top:2px solid var(--uni);padding-top:6px;margin:0 0 14px}
+.sec h2{font-size:clamp(26px,3.4vw,40px);color:var(--sea);margin-bottom:28px}
+.sec.cream{background:var(--cream)}
+.sec.dark{color:var(--cream)}
+.sec.dark h2{color:#fff}
+.sec.dark .label{color:var(--gold);border-color:var(--gold)}
+.note{font-size:13px;color:var(--slate)}
+.sec.dark .note{color:var(--sand)}
+.src{font-size:13px;color:var(--slate)}
+.src a{color:var(--uni-d)}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.about-grid p{margin:0 0 1.2em}
+.tide{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tide figure{margin:0}
+.tide figure:first-child{grid-column:1/3}
+.tide img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+.tide figure:first-child img{aspect-ratio:16/9}
+figcaption{font-size:11px;color:var(--taupe);margin-top:4px}
+
+/* three tides (concept band) */
+.tides3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:8px}
+.tides3 .t{background:rgba(12,46,54,.55);border:1px solid rgba(203,183,145,.35);padding:26px 22px;border-radius:4px}
+.tides3 .n{font-family:"Dela Gothic One",sans-serif;font-size:34px;color:var(--uni);line-height:1}
+.tides3 h3{font-size:19px;color:#fff;margin:10px 0 8px}
+.tides3 p{margin:0;font-size:14.5px;color:var(--cream2)}
+
+/* menu */
+.bowls{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.bowl{background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 10px 26px rgba(12,46,54,.12)}
+.bowl img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.bowl .tx{padding:18px 20px 22px}
+.bowl h3{font-size:19px;color:var(--sea);margin-bottom:6px}
+.bowl p{margin:0;font-size:14.5px}
+.bowl .price{margin-top:10px;font-size:13px;color:var(--slate)}
+.pending{display:inline-block;background:var(--cream2);color:var(--nori2);font-size:12px;padding:1px 10px;border-radius:999px;letter-spacing:.1em}
+.menu-note{margin-top:30px;padding:18px 22px;border-left:4px solid var(--uni);background:#fff}
+
+/* gallery strip */
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:40px}
+.strip figure{margin:0}
+.strip img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:3px}
+
+/* voice */
+.voices{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.voice{position:relative;background:#fff;border-top:5px solid var(--uni);padding:30px 24px 24px;border-radius:4px;box-shadow:0 6px 18px rgba(12,46,54,.08)}
+.voice-sample-tag{position:absolute;top:-14px;right:14px;background:var(--nori);color:var(--cream);font-size:11px;letter-spacing:.14em;padding:3px 10px;border-radius:3px}
+.voice p{margin:0;font-size:15px}
+.voice .who{margin-top:14px;font-size:12px;color:var(--taupe)}
+
+/* access */
+.acc{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:start}
+.tt{width:100%;border-collapse:collapse;font-size:15px}
+.tt th,.tt td{padding:14px 10px;border-bottom:1px solid var(--sand);text-align:left;vertical-align:top}
+.tt th{width:7.5em;color:var(--sea);font-weight:700;white-space:nowrap}
+.map iframe{width:100%;height:380px;border:0;border-radius:4px}
+.insta{display:inline-block;margin-top:22px;background:var(--sea);color:var(--cream);text-decoration:none;padding:12px 26px;border-radius:999px;font-weight:700;letter-spacing:.08em}
+.insta:hover{background:var(--uni-d);color:#fff}
+
+/* footer */
+.foot{background:var(--deep);color:var(--cream2);padding:60px 6vw 90px;font-size:13px}
+.foot .fn{font-family:"Dela Gothic One",sans-serif;font-size:24px;color:#fff;letter-spacing:.08em;margin-bottom:8px}
+.foot a{color:var(--gold)}
+.credits{margin-top:28px;border-top:1px solid rgba(203,183,145,.3);padding-top:20px}
+.credits h2{font-size:16px;color:var(--cream);margin-bottom:10px}
+.credits ul{margin:0;padding-left:1.2em}
+.credits li{margin:4px 0;line-height:1.7}
+.design{margin-top:22px;color:var(--taupe)}
+.hp-photo-note{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(28,42,27,.92);color:var(--cream);font-size:12px;text-align:center;padding:7px 12px}
+
+@media (max-width:860px){
+  .top{flex-direction:column;align-items:flex-start;padding:10px 16px}
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-photo{height:300px;order:-1}
+  .hero-photo::after{background:linear-gradient(0deg,var(--sea) 0,rgba(15,58,68,0) 40%)}
+  .about-grid,.acc{grid-template-columns:1fr}
+  .tides3,.bowls,.voices{grid-template-columns:1fr}
+  .sec{padding:70px 5vw}
+}

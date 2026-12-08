@@ -1,0 +1,129 @@
+/* 中華ソバ 坂本 — 試作サイト
+   コンセプト: 壁の短冊を見上げて、なみなみの一杯を。(港町・銚子の昭和の中華そば店)
+   配色: 生成りの短冊紙 / 醤油の焦げ茶 / 中華の朱 / 昆布の深緑 / 麺の小麦色 */
+:root{
+  --paper:#f0e3c7;
+  --paper2:#e6d3ab;
+  --soy:#3b2318;
+  --soy-deep:#29180f;
+  --shu:#b5402c;
+  --kombu:#2d4842;
+  --wheat:#d7b167;
+  --line:#c8b48f;
+  --mist:#d6c7ab;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--paper);color:var(--soy);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;line-height:1.95;font-size:16px}
+img{max-width:100%;display:block}
+a{color:var(--shu)}
+h1,h2,h3,.logo{font-family:"Zen Antique","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:400}
+
+/* header: 暖簾の横木のような帯 */
+header.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 26px;background:var(--soy);color:var(--paper);border-bottom:4px solid var(--shu)}
+.logo{color:var(--paper);text-decoration:none;font-size:1.5rem;letter-spacing:.16em;display:flex;align-items:baseline;gap:12px}
+.logo small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:.68rem;letter-spacing:.3em;color:var(--wheat)}
+header nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:4px 20px}
+header nav a{color:var(--paper);text-decoration:none;font-size:.92rem;letter-spacing:.12em;padding:4px 0;border-bottom:1px solid transparent}
+header nav a:hover{border-bottom-color:var(--wheat)}
+
+.hp-photo-note{background:var(--paper2);color:var(--soy);font-size:.8rem;text-align:center;padding:7px 16px;border-bottom:1px solid var(--line)}
+
+/* hero */
+.hero{position:relative;display:grid;grid-template-columns:1.25fr 1fr;min-height:78vh;background:var(--soy-deep)}
+.hero .ph{position:relative;overflow:hidden}
+.hero .ph img{width:100%;height:100%;object-fit:cover;filter:saturate(.92)}
+.hero .copy{display:flex;flex-direction:row-reverse;align-items:flex-start;justify-content:center;gap:26px;padding:56px 34px;color:var(--paper)}
+.hero h1{writing-mode:vertical-rl;font-size:clamp(2.6rem,5.4vw,4.2rem);letter-spacing:.22em;line-height:1.2}
+.hero .tag{writing-mode:vertical-rl;background:var(--shu);color:var(--paper);padding:18px 9px;font-size:.95rem;letter-spacing:.3em;box-shadow:3px 3px 0 var(--soy)}
+.hero .lead{writing-mode:vertical-rl;font-family:"Zen Antique",serif;font-size:1.22rem;letter-spacing:.18em;line-height:2.2;max-height:24em;color:var(--mist)}
+.hero .lead em{font-style:normal;color:var(--wheat)}
+.hero .btns{position:absolute;left:24px;bottom:24px;display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--paper);color:var(--soy);text-decoration:none;padding:10px 22px;border:2px solid var(--paper);letter-spacing:.12em;font-size:.92rem}
+.btn.ghost{background:transparent;color:var(--paper)}
+.btn:hover{background:var(--wheat);border-color:var(--wheat);color:var(--soy)}
+
+section{padding:88px 24px}
+.in{max-width:1080px;margin:0 auto}
+.k{font-size:.76rem;letter-spacing:.42em;color:var(--shu);font-weight:700;margin-bottom:6px}
+h2{font-size:clamp(1.7rem,3.2vw,2.3rem);letter-spacing:.1em;line-height:1.5;margin-bottom:22px}
+p+p{margin-top:1em}
+.note{font-size:.84rem;color:#6a5344}
+.pending{display:inline-block;background:var(--paper2);border:1px dashed var(--shu);color:var(--shu);font-size:.8rem;padding:0 10px;letter-spacing:.1em}
+
+/* menu: 壁の短冊 */
+#menu{background:var(--paper)}
+.rail{margin-top:34px;border-top:10px solid var(--soy);position:relative;padding-top:0}
+.tanzaku{display:flex;flex-direction:row-reverse;justify-content:center;flex-wrap:wrap;gap:16px}
+.tz{width:92px;min-height:330px;background:#f8eeda;border:1px solid var(--line);border-top:none;box-shadow:0 6px 10px rgba(59,35,24,.12);display:flex;flex-direction:column;align-items:center;padding:20px 0 16px;position:relative}
+.tz::before{content:"";position:absolute;top:-10px;left:50%;width:2px;height:12px;background:var(--wheat)}
+.tz:nth-child(odd){transform:rotate(-1deg)}
+.tz:nth-child(even){transform:rotate(.8deg)}
+.tz b{writing-mode:vertical-rl;font-family:"Zen Antique",serif;font-weight:400;font-size:1.5rem;letter-spacing:.2em;line-height:1.1;flex:1}
+.tz span{writing-mode:vertical-rl;font-size:.72rem;letter-spacing:.12em;color:var(--shu);margin-top:12px}
+.tz.red{background:var(--shu);border-color:var(--shu)}
+.tz.red b{color:var(--paper)}
+.tz.red span{color:var(--paper2)}
+.dishes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
+.dish{background:#f8eeda;border:1px solid var(--line)}
+.dish img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.dish div{padding:14px 18px 18px}
+.dish h3{font-size:1.25rem;letter-spacing:.08em}
+.dish p{font-size:.9rem}
+
+/* about */
+#about{background:var(--kombu);color:var(--paper)}
+#about .k{color:var(--wheat)}
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:46px;align-items:start}
+.facts{list-style:none;margin-top:22px;border-top:1px solid rgba(243,233,212,.3)}
+.facts li{padding:12px 0 12px 22px;border-bottom:1px solid rgba(243,233,212,.3);position:relative;font-size:.95rem}
+.facts li::before{content:"";position:absolute;left:2px;top:23px;width:9px;height:9px;background:var(--wheat);transform:rotate(45deg)}
+.ass{margin-top:22px;padding:16px 18px;border-left:4px solid var(--wheat);background:rgba(41,24,15,.35);font-size:.92rem}
+.stack{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stack img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.stack img:first-child{grid-column:1/3;aspect-ratio:16/10}
+#about .src{font-size:.8rem;color:var(--mist);margin-top:18px}
+#about .src a{color:var(--wheat)}
+
+/* photo band */
+.band{display:grid;grid-template-columns:repeat(5,1fr);gap:0;padding:0}
+.band img{width:100%;aspect-ratio:1/1;object-fit:cover}
+
+/* voice */
+#voice{background:var(--paper2)}
+.voices{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.v{background:#f8eeda;padding:26px 22px 22px;border-top:6px solid var(--soy);position:relative}
+.voice-sample-tag{display:inline-block;background:var(--shu);color:var(--paper);font-size:.72rem;letter-spacing:.14em;padding:2px 10px;margin-bottom:12px}
+
+/* access */
+#access{background:var(--paper)}
+.tt{width:100%;border-collapse:collapse;margin-top:8px;background:#f8eeda}
+.tt th,.tt td{border-bottom:1px solid var(--line);padding:14px 16px;text-align:left;vertical-align:top}
+.tt th{width:9em;font-weight:700;color:var(--kombu);letter-spacing:.1em;white-space:nowrap}
+.map{margin-top:26px;border:6px solid var(--soy)}
+.map iframe{width:100%;height:380px;border:0;display:block}
+.ig{display:inline-flex;align-items:center;gap:10px;margin-top:24px;background:var(--soy);color:var(--paper);text-decoration:none;padding:12px 24px;letter-spacing:.1em}
+.ig:hover{background:var(--shu)}
+
+/* credits */
+#credits{background:var(--paper2);padding:56px 24px}
+.credits{list-style:none;font-size:.78rem;line-height:1.8}
+.credits li{padding:6px 0;border-bottom:1px dotted var(--line)}
+
+footer{background:var(--soy-deep);color:var(--mist);text-align:center;padding:40px 20px;font-size:.88rem}
+footer .fn{font-family:"Zen Antique",serif;font-size:1.4rem;color:var(--paper);letter-spacing:.2em;margin-bottom:6px}
+footer a{color:var(--wheat)}
+
+@media (max-width:860px){
+  header.top{flex-direction:column;align-items:flex-start;padding:10px 16px}
+  .hero{grid-template-columns:1fr}
+  .hero .ph{height:46vh}
+  .hero .btns{position:static;padding:0 24px 28px}
+  .hero{display:flex;flex-direction:column}
+  .hero .copy{padding:36px 20px}
+  .split,.voices,.dishes{grid-template-columns:1fr}
+  .band{grid-template-columns:repeat(3,1fr)}
+  .band img:nth-child(n+4){display:none}
+  .tz{width:74px;min-height:270px}
+  .tz b{font-size:1.25rem}
+}

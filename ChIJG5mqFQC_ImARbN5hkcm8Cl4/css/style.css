@@ -1,0 +1,134 @@
+/* 古民家ヌードゥル 黒揚羽森住 — 「羽を休める、田んぼの古民家」 */
+:root{
+  --ink:#121a1b;      /* 黒揚羽の羽 */
+  --ink2:#263534;     /* 羽の青みがかった黒 */
+  --sheen:#3d5a57;    /* 羽の青緑の光沢 */
+  --sheen2:#4f6b66;
+  --amber:#c08a3b;    /* 澄んだ醤油スープの琥珀 */
+  --paper:#efe8d1;    /* 古民家の土壁・障子 */
+  --line:#d9ccad;
+  --text:#403b33;
+  --muted:#6e6659;
+  --paddy:#5e6b3b;    /* 田んぼの緑 */
+  --leaf:#8e9a6c;
+  --shu:#a63c2c;      /* 羽の紅い斑 */
+  --night:#1a2424;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Zen Kaku Gothic Antique","Hiragino Sans",sans-serif;color:var(--text);background:var(--paper);line-height:1.95;font-size:16px;letter-spacing:.03em}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Zen Old Mincho","Hiragino Mincho ProN",serif;font-weight:700;letter-spacing:.08em;line-height:1.5}
+
+/* header */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 28px;background:rgba(18,26,27,.86);backdrop-filter:blur(6px);color:var(--paper)}
+.logo{text-decoration:none;display:flex;align-items:center;gap:10px;font-family:"Zen Old Mincho",serif;font-weight:700;letter-spacing:.12em}
+.logo small{display:block;font-size:10px;letter-spacing:.2em;color:var(--amber);font-family:"Zen Kaku Gothic Antique",sans-serif}
+.logo .wing{width:26px;height:18px;position:relative}
+.logo .wing::before,.logo .wing::after{content:"";position:absolute;top:0;width:13px;height:18px;background:linear-gradient(160deg,var(--sheen2),var(--ink));border-radius:80% 10% 70% 30%}
+.logo .wing::before{left:0;transform:skewY(12deg)}
+.logo .wing::after{right:0;transform:scaleX(-1) skewY(12deg)}
+.top ul{list-style:none;display:flex;gap:22px;font-size:14px}
+.top nav a{text-decoration:none;opacity:.85}
+.top nav a:hover{opacity:1;color:var(--amber)}
+
+/* hero */
+.hero{position:relative;min-height:100vh;display:grid;place-items:center;overflow:hidden;color:var(--paper);background:var(--ink)}
+.hero>.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42;filter:saturate(.75)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,26,27,.2) 0%,rgba(18,26,27,.55) 55%,var(--ink) 100%)}
+.hero .in{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;max-width:1100px;width:100%;padding:120px 28px 80px}
+.hero .place{font-size:13px;letter-spacing:.3em;color:var(--amber)}
+.hero h1{font-size:clamp(34px,5.2vw,60px);margin:14px 0 6px}
+.hero h1 span{display:block;font-size:.42em;letter-spacing:.32em;color:var(--leaf);margin-bottom:6px}
+.hero .cp{font-family:"Zen Old Mincho",serif;font-size:clamp(18px,2.2vw,24px);margin-top:18px;border-left:3px solid var(--amber);padding-left:16px}
+.hero .lead{margin-top:18px;font-size:15px;opacity:.9;max-width:30em}
+.hero .bowl{position:relative;justify-self:center}
+.hero .bowl img{width:min(380px,80vw);aspect-ratio:1;object-fit:cover;border-radius:50%;border:6px solid var(--ink2);box-shadow:0 0 0 1px var(--sheen),0 30px 60px rgba(0,0,0,.5)}
+.hero .bowl .moth{position:absolute;right:-24px;top:-30px;width:130px;aspect-ratio:1;object-fit:cover;border-radius:50%;border:4px solid var(--ink)}
+
+/* common */
+section{padding:110px 28px}
+.in{max-width:1100px;margin:0 auto}
+.lab{font-size:12px;letter-spacing:.38em;color:var(--sheen);font-weight:700}
+.lab::before{content:"";display:inline-block;width:28px;height:1px;background:currentColor;vertical-align:middle;margin-right:10px}
+h2{font-size:clamp(24px,3.2vw,34px);margin:10px 0 28px}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+.src{font-size:13px;margin-top:14px;color:var(--muted)}
+.src a{color:var(--sheen)}
+.pending{display:inline-block;padding:0 10px;border:1px solid var(--amber);border-radius:2px;color:var(--amber);font-size:13px;line-height:1.8}
+
+/* story */
+.story .grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.story p+p{margin-top:14px}
+.story .pics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.story .pics img{width:100%;height:220px;object-fit:cover}
+.story .pics img:first-child{grid-column:1/3;height:300px}
+.rest{margin-top:70px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.rest figure{background:#fff;padding:10px 10px 14px;border-bottom:3px solid var(--paddy)}
+.rest img{width:100%;height:210px;object-fit:cover}
+.rest figcaption{font-family:"Zen Old Mincho",serif;font-size:15px;margin-top:10px;color:var(--ink2)}
+.rest figcaption small{display:block;font-family:"Zen Kaku Gothic Antique",sans-serif;font-size:13px;color:var(--muted)}
+
+/* menu */
+.menu-sec{background:var(--ink);color:var(--paper)}
+.menu-sec .lab{color:var(--amber)}
+.menu-sec .note{color:var(--line)}
+.bowls{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+.dish{display:grid;grid-template-columns:180px 1fr;gap:20px;padding:18px;background:var(--ink2);border-left:3px solid var(--sheen)}
+.dish img{width:180px;height:180px;object-fit:cover}
+.dish h3{font-size:19px;color:var(--paper)}
+.dish p{font-size:14px;margin-top:8px;opacity:.9}
+.dish .price{margin-top:10px;font-size:13px}
+.strip{margin-top:44px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.strip img{width:100%;height:170px;object-fit:cover;filter:saturate(.9)}
+.kissa{margin-top:60px;display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:20px;align-items:center}
+.kissa img{width:100%;height:240px;object-fit:cover}
+.kissa h3{color:var(--amber);font-size:20px}
+.kissa p{font-size:14px;margin-top:10px}
+
+/* voice */
+.voices{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.v{position:relative;background:#fff;padding:34px 24px 24px;border-top:3px solid var(--shu)}
+.v p{font-size:15px}
+.voice-sample-tag{position:absolute;top:-12px;left:20px;background:var(--shu);color:#fff;font-size:12px;padding:2px 12px;letter-spacing:.1em}
+
+/* access */
+.access{background:var(--night);color:var(--paper)}
+.access .lab{color:var(--amber)}
+.access .grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:14px 8px;border-bottom:1px solid var(--sheen);text-align:left;vertical-align:top}
+th{width:7em;color:var(--leaf);font-weight:500}
+.access a{color:var(--amber)}
+iframe{width:100%;height:360px;border:0;filter:grayscale(.3)}
+.ig{display:inline-block;margin-top:24px;padding:12px 28px;border:1px solid var(--amber);text-decoration:none;letter-spacing:.12em}
+.ig:hover{background:var(--amber);color:var(--ink)}
+.hp-photo-note{margin-top:40px;font-size:13px;color:var(--line)}
+.credits{margin-top:12px;list-style:none;font-size:12px;color:var(--line);line-height:1.8}
+.credits li{padding:3px 0;border-bottom:1px dotted var(--sheen2)}
+.credits a{color:var(--leaf)}
+
+footer{background:var(--ink);color:var(--line);text-align:center;padding:44px 20px;font-size:14px}
+footer b{font-family:"Zen Old Mincho",serif;color:var(--paper);font-size:18px;letter-spacing:.12em}
+footer a{color:var(--amber)}
+
+@media (max-width:860px){
+  .top{padding:10px 16px}
+  .top ul{gap:12px;font-size:12px}
+  .logo small{display:none}
+  .hero .in{grid-template-columns:1fr;gap:36px;padding-top:110px}
+  .hero .bowl .moth{width:96px;right:-6px}
+  .story .grid,.access .grid{grid-template-columns:1fr}
+  .rest,.voices{grid-template-columns:1fr}
+  .bowls{grid-template-columns:1fr}
+  .strip{grid-template-columns:1fr 1fr}
+  .kissa{grid-template-columns:1fr 1fr}
+  .kissa div{grid-column:1/3}
+  section{padding:80px 18px}
+}
+@media (max-width:520px){
+  .top nav{display:none}
+  .dish{grid-template-columns:1fr}
+  .dish img{width:100%;height:200px}
+}
