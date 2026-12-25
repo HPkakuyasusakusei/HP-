@@ -1,0 +1,554 @@
+/* やまさく商店 無料試作HP
+   配色: 藍 #1e3a4c x 山吹 #c8862c x 生成り #f4efe4
+   画像素材は使用せず、装飾は全てCSS(グラデーション/clip-path/border)で表現 */
+
+:root {
+  --navy: #1e3a4c;
+  --navy-deep: #17303f;
+  --navy-light: #2c4a5e;
+  --gold: #c8862c;
+  --gold-light: #e0ab5c;
+  --cream: #f4efe4;
+  --cream-deep: #ece3d0;
+  --text: #332b23;
+  --text-light: #f4efe4;
+  --max-width: 1080px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+  color: var(--text);
+  background: var(--cream);
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  margin: 0;
+  line-height: 1.5;
+}
+
+p { margin: 0 0 1em; }
+ul { margin: 0; padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+
+.sp-only { display: none; }
+
+/* ============ Header ============ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--navy);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+
+.header-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0.9rem 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+.logo {
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  letter-spacing: 0.08em;
+}
+
+.nav-toggle { display: none; }
+
+.nav-toggle-label {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 30px;
+  height: 24px;
+  cursor: pointer;
+  z-index: 20;
+}
+.nav-toggle-label span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background: var(--gold-light);
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4rem;
+  align-items: center;
+}
+
+.site-nav a {
+  font-size: 0.88rem;
+  color: var(--text-light);
+  letter-spacing: 0.04em;
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.site-nav a:hover {
+  color: var(--gold-light);
+  border-bottom-color: var(--gold-light);
+}
+
+.nav-sns a {
+  color: var(--gold-light);
+  border: 1px solid var(--gold-light);
+  padding: 0.3rem 0.7rem;
+  border-radius: 2px;
+}
+.nav-sns a:hover {
+  background: var(--gold-light);
+  color: var(--navy-deep);
+}
+
+/* noren (curtain slats) divider under header, CSS-only pattern */
+.noren {
+  height: 10px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      var(--gold) 0px, var(--gold) 3px,
+      transparent 3px, transparent 34px
+    );
+  background-color: var(--navy-deep);
+}
+
+/* ============ Hero ============ */
+.hero {
+  position: relative;
+  background:
+    repeating-radial-gradient(circle at 12px 12px, rgba(200,134,44,0.14) 0 2px, transparent 2px 42px),
+    linear-gradient(160deg, var(--navy) 0%, var(--navy-light) 55%, var(--navy-deep) 100%);
+  color: var(--text-light);
+  padding: 4.5rem 1.2rem 6rem;
+  text-align: center;
+}
+
+.hero-inner { max-width: 680px; margin: 0 auto; }
+
+.hero-eyebrow {
+  font-size: 0.85rem;
+  letter-spacing: 0.18em;
+  color: var(--gold-light);
+  margin-bottom: 0.8rem;
+}
+
+.hero-logo {
+  font-size: 2.6rem;
+  letter-spacing: 0.12em;
+  margin-bottom: 1.1rem;
+}
+
+.hero-copy {
+  font-size: 1.3rem;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+  color: var(--gold-light);
+  margin-bottom: 0.4rem;
+}
+
+.hero-copy-sub {
+  font-size: 0.95rem;
+  color: var(--text-light);
+  opacity: 0.85;
+  margin-bottom: 1.3rem;
+}
+
+.hero-text {
+  font-size: 0.95rem;
+  opacity: 0.9;
+  margin-bottom: 1.6rem;
+}
+
+.hero-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+  font-size: 0.85rem;
+  color: var(--text-light);
+}
+.rating-text small { opacity: 0.75; margin-left: 0.15rem; }
+
+/* CSS-drawn star (self-made, no emoji / icon font) */
+.stars { display: inline-flex; gap: 2px; }
+.star {
+  width: 14px;
+  height: 14px;
+  background: rgba(244,239,228,0.25);
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+.star.filled { background: var(--gold-light); }
+.star.filled.half {
+  background: linear-gradient(90deg, var(--gold-light) 50%, rgba(244,239,228,0.25) 50%);
+}
+
+.cta-group {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.85rem 1.8rem;
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  transition: transform 0.15s, background 0.2s, color 0.2s, border-color 0.2s;
+}
+.btn:hover { transform: translateY(-2px); }
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--navy-deep);
+  font-weight: 700;
+}
+.btn-primary:hover { background: var(--gold-light); }
+
+.btn-secondary {
+  border-color: var(--gold-light);
+  color: var(--text-light);
+}
+.btn-secondary:hover { background: rgba(224,171,92,0.15); }
+
+.btn-light {
+  border-color: var(--navy);
+  color: var(--navy);
+}
+.btn-light:hover { background: rgba(30,58,76,0.08); }
+
+/* wave transition at hero bottom, CSS-only scallop */
+.hero-wave {
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 26px;
+  background:
+    repeating-radial-gradient(circle at 20px 0, transparent 0 15px, var(--cream) 15px 16px);
+  background-size: 40px 26px;
+  background-repeat: repeat-x;
+}
+
+/* ============ Sections (common) ============ */
+.section { padding: 4.5rem 1.2rem; }
+.section-inner { max-width: var(--max-width); margin: 0 auto; }
+.section-cream { background: var(--cream); }
+.section-navy {
+  background:
+    repeating-linear-gradient(135deg, rgba(200,134,44,0.05) 0 2px, transparent 2px 26px),
+    var(--navy);
+  color: var(--text-light);
+}
+
+.section-eyebrow {
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  margin-bottom: 0.6rem;
+}
+.section-eyebrow-light { color: var(--gold-light); }
+
+.section-title {
+  font-size: 1.7rem;
+  margin-bottom: 2.2rem;
+  position: relative;
+  padding-bottom: 1.1rem;
+}
+.section-title::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 34px; height: 2px;
+  background: var(--gold);
+}
+.section-title-light { color: var(--text-light); }
+.section-title-light::after { background: var(--gold-light); }
+
+.section-lead { max-width: 640px; margin-bottom: 2.4rem; opacity: 0.92; }
+
+.greeting-body { max-width: 720px; }
+.greeting-body p { margin-bottom: 1.3em; }
+
+.note {
+  font-size: 0.82rem;
+  color: var(--text);
+  opacity: 0.65;
+  margin-top: 1.5rem;
+}
+.section-navy .note { color: var(--text-light); opacity: 0.7; }
+
+/* checkerboard (ichimatsu) divider band */
+.band-ichimatsu {
+  height: 18px;
+  background-image:
+    conic-gradient(var(--navy) 90deg, transparent 90deg 180deg, var(--navy) 180deg 270deg, transparent 270deg);
+  background-size: 18px 18px;
+  background-color: var(--cream);
+}
+
+/* ============ Feature cards (品揃え) ============ */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.4rem;
+  margin-bottom: 1.6rem;
+}
+
+.feature-card {
+  background: rgba(244,239,228,0.06);
+  border: 1px solid rgba(224,171,92,0.35);
+  border-top: 3px solid var(--gold);
+  padding: 1.6rem 1.5rem;
+  position: relative;
+}
+
+.card-num {
+  display: block;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+  font-size: 1.6rem;
+  color: var(--gold-light);
+  margin-bottom: 0.6rem;
+  opacity: 0.8;
+}
+
+.feature-card h3 {
+  font-size: 1.02rem;
+  margin-bottom: 0.6rem;
+  color: var(--text-light);
+}
+
+.feature-card p {
+  font-size: 0.88rem;
+  opacity: 0.88;
+  margin: 0;
+}
+
+/* ============ 代表銘柄 tag list ============ */
+.brands-lead { max-width: 680px; margin-bottom: 2rem; }
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-bottom: 0.6rem;
+}
+
+.tag-list li {
+  border: 1px solid var(--navy);
+  color: var(--navy);
+  font-size: 0.85rem;
+  padding: 0.5rem 1.1rem;
+  border-radius: 2px;
+  position: relative;
+  background: linear-gradient(180deg, rgba(200,134,44,0.08), transparent);
+}
+
+/* ============ Reviews ============ */
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.4rem;
+}
+
+.review-card {
+  background: rgba(244,239,228,0.05);
+  border-left: 3px solid var(--gold);
+  padding: 1.6rem 1.6rem 1.4rem;
+  position: relative;
+}
+
+.review-card .stars { margin-bottom: 0.9rem; }
+
+.review-text {
+  font-size: 0.92rem;
+  opacity: 0.92;
+  margin-bottom: 1rem;
+}
+
+.review-attr {
+  font-size: 0.78rem;
+  color: var(--gold-light);
+  opacity: 0.9;
+  margin: 0;
+}
+
+/* ============ Access ============ */
+.access-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.4rem;
+  align-items: start;
+}
+
+.info-list div {
+  display: flex;
+  gap: 1.2rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid rgba(224,171,92,0.25);
+}
+.info-list dt {
+  flex: 0 0 88px;
+  font-size: 0.82rem;
+  color: var(--gold-light);
+  letter-spacing: 0.05em;
+}
+.info-list dd {
+  margin: 0;
+  font-size: 0.92rem;
+}
+.info-list dd a { text-decoration: underline; text-underline-offset: 3px; }
+.rating-inline { display: inline-flex; align-items: center; gap: 0.5rem; }
+
+.access-info .note { margin-bottom: 1.3rem; }
+
+.map-note {
+  font-size: 0.85rem;
+  opacity: 0.85;
+  margin-bottom: 1rem;
+}
+
+.access-map iframe {
+  width: 100%;
+  height: 320px;
+  border: 0;
+  filter: grayscale(0.15) contrast(1.02);
+}
+
+/* ============ Contact ============ */
+.contact-text {
+  max-width: 640px;
+  margin-bottom: 2.2rem;
+}
+#contact .cta-group { justify-content: flex-start; }
+#contact .btn-secondary { border-color: var(--navy); color: var(--navy); }
+#contact .btn-secondary:hover { background: rgba(30,58,76,0.08); }
+
+/* ============ Footer ============ */
+.site-footer {
+  background: var(--navy-deep);
+  color: var(--text-light);
+  padding: 3rem 1.2rem 2rem;
+}
+.footer-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  text-align: center;
+}
+.footer-logo {
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+  font-size: 1.2rem;
+  color: var(--gold-light);
+  margin-bottom: 0.6rem;
+}
+.footer-address { font-size: 0.85rem; opacity: 0.85; margin-bottom: 0.6rem; }
+.footer-sns a {
+  font-size: 0.85rem;
+  color: var(--gold-light);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1.6rem 0 1.4rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid rgba(224,171,92,0.25);
+}
+.footer-nav a { font-size: 0.78rem; opacity: 0.8; }
+.footer-nav a:hover { color: var(--gold-light); }
+.copyright { font-size: 0.75rem; opacity: 0.6; }
+
+/* ============ Responsive ============ */
+@media (max-width: 860px) {
+  .card-grid, .review-grid { grid-template-columns: 1fr; }
+  .access-layout { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 720px) {
+  .sp-only { display: inline; }
+
+  .nav-toggle-label { display: flex; }
+
+  .site-nav {
+    position: fixed;
+    top: 0; right: 0;
+    width: 78%;
+    max-width: 300px;
+    height: 100vh;
+    background: var(--navy-deep);
+    padding: 5rem 1.6rem 2rem;
+    transform: translateX(100%);
+    transition: transform 0.25s ease;
+    box-shadow: -4px 0 16px rgba(0,0,0,0.3);
+  }
+  .site-nav ul {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.3rem;
+  }
+  .nav-toggle:checked ~ .site-nav {
+    transform: translateX(0);
+  }
+
+  .hero { padding: 3.4rem 1.2rem 4.5rem; }
+  .hero-logo { font-size: 2.1rem; }
+  .hero-copy { font-size: 1.1rem; }
+
+  .section { padding: 3.2rem 1.1rem; }
+  .section-title { font-size: 1.4rem; }
+
+  .cta-group { flex-direction: column; align-items: stretch; }
+  .btn { text-align: center; }
+
+  .info-list dt { flex-basis: 70px; font-size: 0.76rem; }
+}
+
+/* hp-mobile-img */
+@media (max-width:600px){
+  img:not([class*="icon"]):not([class*="logo"]):not([class*="ig"]){max-width:300px;height:auto;margin-left:auto;margin-right:auto}
+}
+
+/* === hpx: フリー素材写真(サンプル) === */
+.hpx-section{padding:40px 16px}
+.hpx-inner{max-width:1080px;margin:0 auto}
+.hpx-title{margin:0 0 20px;font-size:1.1rem;text-align:center;letter-spacing:.08em;font-weight:700;color:inherit}
+.hpx-band{width:100%;overflow:hidden;line-height:0}
+.hpx-band img{width:100%;height:clamp(200px,34vw,420px);object-fit:cover;object-position:center 45%;display:block}
+.hpx-grid{display:grid;gap:14px;grid-template-columns:repeat(3,1fr)}
+.hpx-grid-2{grid-template-columns:repeat(2,1fr)}
+.hpx-grid figure{margin:0}
+.hpx-grid img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 45%;border-radius:6px;display:block}
+.hpx-sq,.hpx-ph{margin:0;overflow:hidden;border-radius:6px;line-height:0;width:100%}
+.hpx-sq{aspect-ratio:1/1}
+.hpx-ph{aspect-ratio:4/3}
+.hpx-sq img,.hpx-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.hpx-credits{padding:28px 16px 36px;font-size:12px;line-height:1.7;opacity:.85}
+.hpx-credits-inner{max-width:1080px;margin:0 auto}
+.hpx-credits h2{font-size:14px;margin:0 0 8px;color:inherit}
+.hpx-credits p{margin:0 0 8px}
+.hpx-credits ul{margin:0;padding-left:1.2em}
+.hpx-credits a{color:inherit;text-decoration:underline;word-break:break-all}
+.hp-photo-note{position:fixed;left:0;right:0;bottom:0;z-index:900;background:rgba(0,0,0,.82);color:#fff;font-size:12px;line-height:1.5;text-align:center;padding:8px 12px}
+body{padding-bottom:44px}
+@media (max-width:640px){.hpx-grid,.hpx-grid-2{grid-template-columns:1fr}}
